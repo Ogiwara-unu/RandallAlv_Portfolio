@@ -105,7 +105,7 @@ body.is-invert .boot{--el-inv:1}
 
 /* ============ FIXED CONTROLS ============ */
 .ctl{
-  position:fixed;right:var(--gutter);bottom:calc(var(--gutter) - .3rem);z-index:95;
+  position:fixed;right:var(--gutter);bottom:4.8rem;z-index:95; /* clears the 64px Netlify badge */
   display:flex;flex-direction:column;align-items:flex-end;gap:.25rem;
   mix-blend-mode:difference;
   opacity:0;transition:opacity .8s var(--ease) .2s;
@@ -339,6 +339,7 @@ body.is-invert .sheet::backdrop{background:rgba(255,255,255,.72)}
 @media (max-width:820px){
   .keys{display:none}
   /* clear of the fixed controls, on its own paper so the flower stays behind it */
+  .ctl{right:auto;left:var(--gutter);bottom:1.2rem;flex-direction:row;gap:1rem} /* badge sits bottom right */
   .rail{bottom:5.6rem;right:var(--gutter);background:var(--dark);padding:.6rem .7rem}
 
   /* ---- ONE coordinate system, same as desktop, only the aspect changes ----
