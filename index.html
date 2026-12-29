@@ -3,27 +3,26 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>shutter kif.</title>
-<meta name="description" content="Ahnaf Akif — filmmaker, visual storyteller and educator based in Dhaka, Bangladesh." />
-<meta property="og:title" content="shutter kif." />
-<meta property="og:image" content="assets/works/work0.jpg" />
+<title>randall alv.</title>
+<meta name="description" content="Randall Álvarez, Oracle APEX and PL/SQL developer based in Guanacaste, Costa Rica. ERP systems, integrations and automation." data-es-content="Randall Álvarez, desarrollador Oracle APEX y PL/SQL en Guanacaste, Costa Rica. Sistemas ERP, integraciones y automatización." />
+<meta property="og:title" content="Randall Álvarez, Oracle APEX / PL/SQL developer" />
 <meta name="theme-color" content="#ffffff" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Ctext x='16' y='23' font-family='Helvetica,Arial' font-size='20' font-style='italic' text-anchor='middle' fill='%23000'%3Ek%3C/text%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Ctext x='16' y='23' font-family='Helvetica,Arial' font-size='20' font-style='italic' text-anchor='middle' fill='%23000'%3Er%3C/text%3E%3C/svg%3E" />
 <link rel="stylesheet" href="css/style.css" />
 </head>
 <body class="is-booting">
 
 <div class="backdrop" aria-hidden="true"></div>
 
-<div id="boot" class="boot" role="status" aria-label="Loading">
-  <img src="assets/el/swag.png" alt="" class="boot__img" />
+<div id="boot" class="boot" role="status" aria-label="Loading" data-es-label="Cargando">
+  <div class="boot__tag" aria-hidden="true">#RANDALL</div>
   <div class="boot__bar"><span id="bootFill"></span></div>
   <div class="boot__pct" id="bootPct">000</div>
 </div>
 
 <div class="ctl">
-  <button class="ctl__b" id="invertToggle" aria-pressed="false">invert</button>
-  <button class="ctl__b" id="soundToggle" aria-pressed="false">music on/off</button>
+  <button class="ctl__b" id="langToggle" type="button" lang="es">español</button>
+  <button class="ctl__b" id="invertToggle" aria-pressed="false" data-es="invertir">invert</button>
 </div>
 
 <main id="top">
@@ -34,10 +33,11 @@
     <img src="assets/el/star-a.png" alt="" class="el el--star-a" aria-hidden="true" />
     <img src="assets/el/star-b.png" alt="" class="el el--star-b" aria-hidden="true" />
     <img src="assets/el/dice.png" alt="" class="el el--dice" aria-hidden="true" />
-    <h1 class="lay lay--shutter">shutter</h1>
-    <p class="lay lay--kif" aria-hidden="true">kif.</p>
+    <h1 class="lay lay--first" aria-label="Randall Álvarez">randall</h1>
+    <p class="lay lay--last" aria-hidden="true">alv.</p>
+    <p class="lay lay--role" data-es="Desarrollador Oracle APEX / PL/SQL">Oracle APEX / PL/SQL developer</p>
   </div>
-  <a class="cue" href="#work" data-nav aria-label="Scroll to work"><i></i></a>
+  <a class="cue" href="#work" data-nav aria-label="Scroll to work" data-es-label="Ir a los proyectos"><i></i></a>
 </section>
 
 <!-- ============ 02 · WORK ============ -->
@@ -50,8 +50,9 @@
     <div class="machine__loading" id="pspLoading"><i class="spin" aria-hidden="true"></i></div>
   </div>
   <div class="rail" id="rail" aria-live="polite">
-    <b id="railIdx">01</b><i id="railTot">/09</i>
-    <a class="rail__open" id="railOpen" href="#" target="_blank" rel="noopener" aria-label="Open this post">↗</a>
+    <b id="railIdx">01</b><i id="railTot">/11</i>
+    <button class="rail__open" id="railOpen" type="button" aria-label="Project details" data-es-label="Detalles del proyecto">↗</button>
+    <p class="rail__cap"><span id="railTitle"></span><small id="railSub"></small></p>
   </div>
   <div class="keys" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd><kbd>✕</kbd></div>
 </section>
@@ -61,25 +62,85 @@
   <div class="stage">
     <img src="assets/el/cd-a.png" alt="" class="el el--cd-a" aria-hidden="true" />
     <img src="assets/el/cd-b.png" alt="" class="el el--cd-b" aria-hidden="true" />
-    <h2 class="lay lay--abouth">About me</h2>
+    <h2 class="lay lay--abouth" data-es="Sobre mí">About me</h2>
     <div class="lay lay--bio">
-      <p>I'm Ahnaf Akif — a filmmaker, visual storyteller, and educator based in Dhaka, Bangladesh.</p>
-      <p>What started as a curiosity for the camera grew into a career spanning photography, videography, and social media content creation, accumulating quite a lot of views across projects. That foundation sharpened my eye for visual storytelling — and today, I channel it into short narrative films, music videos, and commercial productions where craft and intention drive every frame.</p>
+      <p data-es="Soy Randall Álvarez, ingeniero en sistemas y desarrollador Oracle APEX / PL/SQL en Guanacaste, Costa Rica.">I'm Randall Álvarez, a systems engineer and Oracle APEX / PL/SQL developer based in Guanacaste, Costa Rica.</p>
+      <p data-es="Desarrollo y doy soporte a sistemas empresariales en producción: ERP, tesorería, inventario, contabilidad y facturación electrónica. Los integro por API REST, diseño sus reportes en JasperReports y atiendo casos de clientes hasta encontrar la causa. Cuido la exactitud de los datos y hago cambios sin interrumpir la operación.">I build and support business systems that run in production: ERP, treasury, inventory, accounting and electronic invoicing. I connect them through REST APIs, design their reports in JasperReports, and follow client cases until I find the cause. I care about exact data, and about changing a live system without stopping the work that depends on it.</p>
     </div>
   </div>
 </section>
 
-<!-- ============ 04 · CONTACT ============ -->
+<!-- ============ 04 · EXPERIENCE ============ -->
+<section class="sec sec--dark log" id="experience">
+  <h2 class="log__h" data-es="Experiencia">Experience</h2>
+
+  <article class="row">
+    <p class="row__when" data-es="May 2026 – Dic 2026">May 2026 – Dec 2026</p>
+    <div>
+      <h3 data-es="Desarrollador Oracle APEX / PL/SQL">Oracle APEX / PL/SQL Developer</h3>
+      <p class="row__where">ContiCR, Guanacaste</p>
+      <p data-es="Dos sistemas en producción: gestión de metales preciosos y un ERP multiempresa. Amplié el primero de uno a tres metales, rediseñé su control de efectivo y lo integré con la contabilidad del ERP mediante una API REST. En el ERP desarrollé funciones y di soporte a clientes en nueve módulos.">Two systems in production: precious metals management and a multi-company ERP. I extended the first from one metal to three, rebuilt its cash control and connected it to the ERP's accounting through a REST API. In the ERP I built features and supported clients across nine modules.</p>
+    </div>
+  </article>
+
+  <article class="row">
+    <p class="row__when">Jul 2025 – Nov 2025</p>
+    <div>
+      <h3 data-es="Desarrollador Full Stack, práctica profesional">Full Stack Developer, internship</h3>
+      <p class="row__where">ContiCR, Guanacaste</p>
+      <p data-es="Desarrollé un asistente virtual que genera facturas desde WhatsApp con n8n, Twilio, Gemini y Oracle APEX. Redujo cerca de un 40 % el tiempo de procesamiento.">Built a virtual assistant that creates invoices from WhatsApp with n8n, Twilio, Gemini and Oracle APEX. It cut processing time by about 40%.</p>
+    </div>
+  </article>
+
+  <article class="row">
+    <p class="row__when">Feb 2024 – Jun 2025</p>
+    <div>
+      <h3 data-es="Desarrollador de Software, práctica profesional">Software Developer, internship</h3>
+      <p class="row__where">CATSA, Guanacaste</p>
+      <p data-es="Implementé un sistema de inventario en Oracle APEX que reemplazó procesos manuales en Excel, y lideré la toma de requerimientos con usuarios y jefaturas.">Built an inventory system in Oracle APEX that replaced manual Excel processes, and led requirements gathering with users and managers.</p>
+    </div>
+  </article>
+
+  <h2 class="log__h" data-es="Tecnologías">Stack</h2>
+  <dl class="row row--dl">
+    <dt>Oracle</dt><dd data-es="Database 21c, SQL, PL/SQL, APEX 21.2 y 24.2, ORDS, JasperReports">Database 21c, SQL, PL/SQL, APEX 21.2 and 24.2, ORDS, JasperReports</dd>
+    <dt data-es="Bases de datos">Databases</dt><dd>PostgreSQL, SQL Server, Redis, Supabase</dd>
+    <dt data-es="Lenguajes">Languages</dt><dd>JavaScript, TypeScript, Python, PHP</dd>
+    <dt>Frameworks</dt><dd>Node.js, Express, Laravel, React, Angular</dd>
+    <dt data-es="Herramientas">Tools</dt><dd data-es="API REST, n8n, Twilio, Docker, Postman, Git, desarrollo asistido por IA">REST APIs, n8n, Twilio, Docker, Postman, Git, AI-assisted development</dd>
+  </dl>
+
+  <h2 class="log__h" data-es="Educación">Education</h2>
+  <dl class="row row--dl">
+    <dt data-es="2026 – hoy">2026 – now</dt><dd data-es="Licenciatura en Ingeniería en Sistemas (en curso), Universidad Nacional de Costa Rica">Licentiate in Systems Engineering (in progress), Universidad Nacional de Costa Rica</dd>
+    <dt>2022 – 2026</dt><dd data-es="Bachillerato en Ingeniería en Sistemas, Universidad Nacional de Costa Rica">Bachelor's in Systems Engineering, Universidad Nacional de Costa Rica</dd>
+    <dt>2025</dt><dd>Oracle APEX: Foundations (Oracle), Scrum Fundamentals Certified (VMEdu)</dd>
+    <dt data-es="Idiomas">Languages</dt><dd data-es="Español (nativo), inglés (B2)">Spanish (native), English (B2)</dd>
+  </dl>
+
+  <p class="log__cv"><a href="Randall_Alvarez_CV_2026-12.pdf" target="_blank" rel="noopener" data-es="Currículum en PDF ↗">Résumé, PDF in Spanish ↗</a></p>
+</section>
+
+<!-- ============ 05 · CONTACT ============ -->
 <section class="sec sec--dark contact" id="contact">
   <div class="stage">
     <img src="assets/el/cards.png" alt="" class="el el--cards" aria-hidden="true" />
-    <h2 class="lay lay--contact">contact</h2>
+    <h2 class="lay lay--contact" aria-label="Contact me" data-es-label="Contáctame" data-es="contácta">contact</h2>
     <p class="lay lay--me" aria-hidden="true">me.</p>
     <div class="lay lay--icons">
-      <a href="mailto:shutterkif@gmail.com" aria-label="Email shutterkif@gmail.com">
+      <a href="mailto:randall.alvarez.ch@gmail.com" aria-label="Email randall.alvarez.ch@gmail.com">
         <img src="assets/el/ic-mail.png" alt="" />
       </a>
-      <a href="https://www.instagram.com/shutterkif/" target="_blank" rel="noopener" aria-label="Instagram @shutterkif">
+      <a href="https://www.linkedin.com/in/randallalv/" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <img src="assets/el/ic-in.svg" alt="" />
+      </a>
+      <a href="https://github.com/Ogiwara-unu" target="_blank" rel="noopener" aria-label="GitHub">
+        <img src="assets/el/ic-gh.svg" alt="" />
+      </a>
+      <a href="https://wa.me/50671867501" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <img src="assets/el/ic-wa.svg" alt="" />
+      </a>
+      <a href="https://www.instagram.com/randall_wa0/" target="_blank" rel="noopener" aria-label="Instagram @randall_wa0">
         <img src="assets/el/ic-ig.png" alt="" class="icons__ig" />
       </a>
     </div>
@@ -88,9 +149,17 @@
 
 </main>
 
-<!-- preload=auto, not none: the track is set rolling muted from the first frame,
-     so it is buffered and ready to be unmuted the instant the visitor clicks -->
-<audio id="bgAudio" src="assets/audio/theme.mp3" loop preload="auto" playsinline></audio>
+<!-- project details, filled from js/data.js by psp.js -->
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+  <button class="sheet__x" id="sheetClose" type="button" aria-label="Close" data-es-label="Cerrar">✕</button>
+  <p class="sheet__sub" id="sheetSub"></p>
+  <h2 id="sheetTitle"></h2>
+  <p id="sheetDesc"></p>
+  <img class="sheet__img" id="sheetImg" alt="" hidden />
+  <ul id="sheetPoints"></ul>
+  <p class="sheet__stack" id="sheetStack"></p>
+  <a class="sheet__link" id="sheetLink" target="_blank" rel="noopener" data-es="Ver código ↗">View code ↗</a>
+</dialog>
 
 <script type="importmap">
 { "imports": {
@@ -99,6 +168,7 @@
 } }
 </script>
 <script src="js/data.js"></script>
+<script src="js/lang.js"></script>
 <script src="js/contours.js"></script>
 <script src="js/main.js"></script>
 <script src="js/track.js"></script>

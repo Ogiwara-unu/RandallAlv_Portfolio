@@ -30,6 +30,12 @@ const railIdx = document.getElementById('railIdx');
 const railTot = document.getElementById('railTot');
 const railOpen = document.getElementById('railOpen');
 const railEl = document.getElementById('rail');
+const railTitle = document.getElementById('railTitle');
+const railSub = document.getElementById('railSub');
+const sheet = document.getElementById('sheet');
+
+/* a work in the current language (js/lang.js) */
+const local = (w) => (window.SK_LANG === 'es' ? { ...w, ...w.es } : w);
 
 if (canvas && WORKS.length) init();
 
@@ -514,6 +520,58 @@ function init() {
     return p;
   }
 
+  /* the area of a still picked by `crop`, enlarged to fill the glass */
+  function getCrop(w) {
+    const key = 'crop:' + w.id;
+    if (cache.has(key)) return cache.get(key);
+    const p = getImage(w.img).then((im) => {
+      if (!im) return null;
+      const [x, y, cw] = w.crop;
+      const c = document.createElement('canvas');
+      c.width = SW; c.height = SH;
+      const g = c.getContext('2d');
+      g.imageSmoothingQuality = 'high';
+      g.filter = 'brightness(1.5)';
+      g.drawImage(im, x, y, cw, cw * SH / SW, 0, 0, SW, SH);
+      return c;
+    });
+    cache.set(key, p);
+    return p;
+  }
+
+  /* Title card for works without a still. Type is large because the CRT shader
+     resolves the glass to a 240x136 grid. */
+  function getCard(w) {
+    const key = 'card:' + window.SK_LANG + ':' + w.id;
+    if (cache.has(key)) return cache.get(key);
+    const p = document.fonts.load('64px VCR').catch(() => {}).then(() => {
+      const c = document.createElement('canvas');
+      c.width = SW; c.height = SH;
+      const x = c.getContext('2d');
+      x.fillStyle = '#05070a'; x.fillRect(0, 0, SW, SH);
+      x.textBaseline = 'top';
+      x.fillStyle = '#ffffff';
+      x.font = '76px VCR, monospace';
+      const lines = [''];
+      w.title.toUpperCase().split(' ').forEach((word) => {
+        const next = (lines[lines.length - 1] + ' ' + word).trim();
+        if (x.measureText(next).width > SW - 140) lines.push(word);
+        else lines[lines.length - 1] = next;
+      });
+      let y = 72;
+      lines.forEach((l) => { x.fillText(l, 70, y); y += 84; });
+      y += 14;
+      x.fillRect(70, y, SW - 140, 4);
+      y += 34;
+      x.font = '42px VCR, monospace';
+      x.fillStyle = '#7fe3ff';
+      (w.stats || []).forEach((l) => { x.fillText(l.toUpperCase(), 70, y); y += 56; });
+      return c;
+    });
+    cache.set(key, p);
+    return p;
+  }
+
   let current = 0;
   let powerT = 0, powerTarget = 0, warpT = 0;
   let live = null;              // the video currently on the glass, if any
@@ -535,7 +593,7 @@ function init() {
     if (!img || !srcW(img)) return;
     const ar = srcW(img) / srcH(img), sar = SW / SH;
     bgctx.save();
-    try { bgctx.filter = 'blur(34px) saturate(1.5) brightness(0.62)'; } catch (e) {}
+    try { bgctx.filter = 'blur(34px) saturate(1.5) brightness(0.35)'; } catch (e) {}
     let cw, ch;
     if (ar > sar) { ch = SH * 1.28; cw = ch * ar; } else { cw = SW * 1.28; ch = cw / ar; }
     bgctx.drawImage(img, (SW - cw) / 2, (SH - ch) / 2, cw, ch);
@@ -563,6 +621,12 @@ function init() {
       sctx.drawImage(img, fx, fy, fw, fh);
       sctx.restore();
 
+      /* app screenshots are mostly white, which the bloom blows out */
+      if (work.img && !work.dark && img !== live) {
+        sctx.fillStyle = 'rgba(0,0,0,.42)';
+        sctx.fillRect(fx, fy, fw, fh);
+      }
+
       sctx.strokeStyle = 'rgba(230,242,252,.35)';
       sctx.lineWidth = 2;
       sctx.strokeRect(fx + 1, fy + 1, fw - 2, fh - 2);
@@ -571,11 +635,11 @@ function init() {
     /* the only thing on the glass besides the frame: where you are.
        Numerals and pips, no copy. */
     sctx.textBaseline = 'middle';
-    sctx.font = '30px "VT323", monospace';
+    sctx.font = '30px VCR, monospace';
     sctx.fillStyle = 'rgba(127,227,255,.92)';
     sctx.fillText(String(current + 1).padStart(2, '0'), 26, 32);
     sctx.fillStyle = 'rgba(154,169,187,.55)';
-    sctx.fillText('/ ' + String(WORKS.length).padStart(2, '0'), 62, 32);
+    sctx.fillText('/ ' + String(WORKS.length).padStart(2, '0'), 72, 32);
 
     const px0 = SW - 26;
     for (let i = 0; i < WORKS.length; i++) {
@@ -625,11 +689,12 @@ function init() {
 
   async function select(i, instant) {
     current = ((i % WORKS.length) + WORKS.length) % WORKS.length;
-    const w = WORKS[current];
+    const w = local(WORKS[current]);
 
     if (railIdx) railIdx.textContent = String(current + 1).padStart(2, '0');
     if (railTot) railTot.textContent = '/' + String(WORKS.length).padStart(2, '0');
-    if (railOpen) railOpen.href = w.link;
+    if (railTitle) railTitle.textContent = w.title;
+    if (railSub) railSub.textContent = w.sub;
     if (railEl && !instant && !reduce) {
       railEl.classList.remove('is-swap');
       void railEl.offsetWidth;
@@ -641,7 +706,7 @@ function init() {
     if (live) { try { live.pause(); } catch (e) {} live = null; }
 
     const token = ++selectToken;
-    const img = await getImage(w.img);
+    const img = await (w.crop ? getCrop(w) : w.img ? getImage(w.img) : getCard(w));
     if (token !== selectToken) return;
     paintBackdrop(img);
     drawFrame(w, img);
@@ -676,12 +741,33 @@ function init() {
     else setTimeout(run, 1200);
   }
 
+  window.addEventListener('sk:lang', () => { if (modelReady) select(current, true); });
+
   function powerOn() { powerTarget = 1; }
 
   function open() {
-    const w = WORKS[current];
-    if (!w) return;
-    window.open(w.link, '_blank', 'noopener');
+    const w = local(WORKS[current]);
+    if (!sheet || sheet.open) return;
+    const el = (id) => document.getElementById(id);
+    const list = (id, tag, items) => el(id).replaceChildren(...items.map((s) => {
+      const n = document.createElement(tag); n.textContent = s; return n;
+    }));
+    el('sheetSub').textContent = w.sub;
+    el('sheetTitle').textContent = w.title;
+    el('sheetDesc').textContent = w.desc;
+    el('sheetImg').hidden = !w.img;
+    if (w.img) { el('sheetImg').src = w.img; el('sheetImg').alt = w.title; }
+    list('sheetPoints', 'li', w.points);
+    list('sheetStack', 'span', w.stack);
+    el('sheetLink').hidden = !w.link;
+    if (w.link) el('sheetLink').href = w.link;
+    sheet.showModal();
+    sheet.scrollTop = 0;
+  }
+  if (railOpen) railOpen.addEventListener('click', open);
+  if (sheet) {
+    document.getElementById('sheetClose').addEventListener('click', () => sheet.close());
+    sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });   // backdrop
   }
 
   /* ---------------------------------------------------------- */
@@ -772,8 +858,10 @@ function init() {
   canvas.style.cursor = 'grab';
 
   window.addEventListener('keydown', (e) => {
-    if (!inView) return;
+    if (!inView || (sheet && sheet.open)) return;
     const k = e.key;
+    /* Enter on a focused control belongs to that control */
+    if (k === 'Enter' && e.target.closest && e.target.closest('a, button')) return;
     if (k === 'ArrowLeft') { press('left'); e.preventDefault(); }
     else if (k === 'ArrowRight') { press('right'); e.preventDefault(); }
     else if (k === 'ArrowUp') { press('triangle'); e.preventDefault(); }
@@ -934,7 +1022,7 @@ function init() {
   }
   tick();
 
-  /* keep the shader honest once VT323 has actually arrived */
+  /* keep the shader honest once VCR has actually arrived */
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => { if (modelReady) select(current, true); });
   }

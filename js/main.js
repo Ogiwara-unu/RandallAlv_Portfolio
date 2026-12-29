@@ -1,5 +1,5 @@
 /* ============================================================
-   SHUTTERKIF OS — boot sequence, HUD, audio, navigation.
+   RANDALL ALV — boot sequence, HUD, navigation.
    Plain script; psp.js is the module and talks to us via
    window.SK (a tiny shared bus).
    ============================================================ */
@@ -69,149 +69,6 @@
   setTimeout(crawl, reduce ? 0 : 200);
 
   /* ---------------------------------------------------------- */
-  /* AUDIO — on by default, remembered per session                */
-  /*                                                              */
-  /* Browsers will not let a page make noise before the visitor    */
-  /* has interacted with it. Two things follow, and the old code   */
-  /* got both wrong:                                              */
-  /*                                                              */
-  /*  1. `wheel` and `scroll` are NOT user-activation gestures.    */
-  /*     This is a scroll-driven site, so the first thing almost   */
-  /*     every visitor does is scroll — the old arming used        */
-  /*     {once:true} and tore down the pointer/key listeners on    */
-  /*     the first wheel event, then called play(), which was      */
-  /*     refused and swallowed. One scroll killed the music for    */
-  /*     the whole visit, and no later click could revive it.      */
-  /*     So: never disarm except on confirmed success.             */
-  /*                                                              */
-  /*  2. MUTED playback is always allowed. So the track is set     */
-  /*     rolling silently from the very first frame and is fully   */
-  /*     buffered by the time a gesture arrives — the gesture      */
-  /*     only has to unmute, which cannot fail on a load or a      */
-  /*     network stall the way a cold play() can.                  */
-  /* ---------------------------------------------------------- */
-  var audio = document.getElementById('bgAudio');
-  var btn = document.getElementById('soundToggle');
-  var wanted = false, fadeTimer = null, audible = false;
-  var VOL = 0.42;
-
-  function fadeTo(target, done) {
-    if (!audio) return;
-    clearInterval(fadeTimer);
-    var step = (target - audio.volume) / 22;
-    fadeTimer = setInterval(function () {
-      var v = audio.volume + step;
-      if ((step > 0 && v >= target) || (step < 0 && v <= target) || step === 0) {
-        audio.volume = Math.max(0, Math.min(1, target));
-        clearInterval(fadeTimer);
-        done && done();
-      } else {
-        audio.volume = Math.max(0, Math.min(1, v));
-      }
-    }, 40);
-  }
-
-  function reflect() { btn && btn.setAttribute('aria-pressed', wanted ? 'true' : 'false'); }
-
-  /* start it rolling with no sound — always permitted, and it warms the buffer */
-  function rollSilently() {
-    if (!audio) return;
-    audio.muted = true;
-    audio.volume = 0;
-    var p = audio.play();
-    if (p && p.catch) p.catch(function () {});
-  }
-
-  /* Try to actually make sound. Resolves true only if it worked.
-
-     Single-flight, and that matters: a wheel and a scroll arrive back to back,
-     so two attempts overlap. The second would read `wasMuted` off an element
-     the first had already unmuted, then "restore" it to unmuted on failure —
-     leaving the track silent AND paused, with nothing left rolling. */
-  var inFlight = null;
-  function goAudible() {
-    if (!audio) return Promise.resolve(false);
-    if (audible) return Promise.resolve(true);
-    if (inFlight) return inFlight;
-
-    var wasMuted = audio.muted;
-    audio.muted = false;
-    /* if it has been rolling silently the visitor has heard none of it, so
-       give them the top of the track rather than dropping them mid-phrase */
-    if (wasMuted) { try { audio.currentTime = 0; } catch (e) {} }
-    audio.volume = 0;
-
-    var p;
-    try { p = audio.play(); } catch (e) { p = null; }
-    var settle = function (ok) { inFlight = null; return ok; };
-    var win = function () { audible = true; fadeTo(VOL); return settle(true); };
-    var lose = function () {
-      /* unmuting without activation makes Chrome pause it — put it back */
-      audio.muted = wasMuted;
-      if (wasMuted && audio.paused) rollSilently();
-      return settle(false);
-    };
-    if (!p || !p.then) return Promise.resolve(audio.paused ? lose() : win());
-    inFlight = p.then(win, lose);
-    return inFlight;
-  }
-
-  var ARM = ['pointerdown', 'pointerup', 'click', 'keydown', 'touchstart', 'touchend', 'wheel', 'scroll'];
-  var armed = false;
-  function kick() {
-    if (!wanted || audible) { disarm(); return; }
-    goAudible().then(function (ok) { if (ok) disarm(); });
-  }
-  function arm() {
-    if (armed || !audio) return;
-    armed = true;
-    /* capture, passive, and NOT `once` — a wheel event that cannot grant
-       activation must be free to fail without costing us the next real click */
-    ARM.forEach(function (t) { window.addEventListener(t, kick, { capture: true, passive: true }); });
-  }
-  function disarm() {
-    if (!armed) return;
-    armed = false;
-    ARM.forEach(function (t) { window.removeEventListener(t, kick, true); });
-  }
-
-  function setSound(on) {
-    if (!audio) return;
-    wanted = on;
-    reflect();
-    try { sessionStorage.setItem('sk_sound', on ? '1' : '0'); } catch (e) {}
-    if (on) {
-      goAudible().then(function (ok) { if (!ok) { rollSilently(); arm(); } });
-    } else {
-      audible = false;
-      disarm();
-      fadeTo(0, function () { audio.pause(); });
-    }
-  }
-
-  if (btn) btn.addEventListener('click', function () { setSound(!wanted); });
-
-  // pause when the tab is hidden, resume if it was wanted
-  document.addEventListener('visibilitychange', function () {
-    if (!audio) return;
-    if (document.hidden) { audio.pause(); }
-    else if (wanted) { var p = audio.play(); if (p && p.catch) p.catch(function () {}); }
-  });
-
-  var soundOnByDefault = true;
-  try { if (sessionStorage.getItem('sk_sound') === '0') soundOnByDefault = false; } catch (e) {}
-
-  if (audio && soundOnByDefault) {
-    wanted = true;
-    reflect();
-    goAudible().then(function (ok) {
-      if (ok) return;          // high media engagement — it just plays
-      rollSilently();          // otherwise roll it muted and wait for a gesture
-      arm();
-    });
-  }
-
-  /* ---------------------------------------------------------- */
   /* INVERT — swaps the ink and the paper, keeps pink/cyan        */
   /* ---------------------------------------------------------- */
   var invBtn = document.getElementById('invertToggle');
@@ -245,7 +102,7 @@
   var DEPTH = {
     'el--star-a': 0.16, 'el--star-b': -0.13, 'el--dice': 0.07,
     'el--cd-a': 0.15, 'el--cd-b': -0.12, 'el--cards': 0.08,
-    'lay--shutter': -0.05, 'lay--kif': 0.05,
+    'lay--first': -0.05, 'lay--last': 0.05,
     'lay--abouth': -0.04, 'lay--bio': 0.035,
     'lay--contact': -0.05, 'lay--me': 0.05, 'lay--icons': 0.03
   };
@@ -305,7 +162,7 @@
 
   /* reveal the type and the cut-outs as each section arrives */
   if ('IntersectionObserver' in window && !reduce) {
-    var lays = [].slice.call(document.querySelectorAll('.lay, .el'));
+    var lays = [].slice.call(document.querySelectorAll('.lay, .el, .row, .log__h'));
     lays.forEach(function (n) { n.classList.add('rev'); });
     var ro = new IntersectionObserver(function (es) {
       es.forEach(function (e) {

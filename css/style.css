@@ -1,5 +1,5 @@
 /* ============================================================
-   shutter kif. — black & white, gritty, minimal
+   randall alv. — black & white, gritty, minimal
    Composed sections sit on a 16:9 stage carrying the exact PSD
    coordinates in percent.
    ============================================================ */
@@ -80,7 +80,7 @@ body.is-invert .sec--dark {--el-blend:multiply;--el-inv:0}
    Same trick the controls use. */
 :root{--trk:rgba(146,146,146,.42);--trk-hi:rgba(190,190,190,.52)}
 
-.el,.boot__img,.lay--icons img{filter:invert(var(--el-inv));user-select:none;-webkit-user-drag:none}
+.el,.lay--icons img{filter:invert(var(--el-inv));user-select:none;-webkit-user-drag:none}
 /* max-width:none is load-bearing. The base `img{max-width:100%}` clamps any
    cut-out authored wider than its stage — and when only ONE axis is clamped
    while the other is an explicit length, the aspect ratio breaks and the
@@ -98,7 +98,7 @@ body.is-invert .sec--dark {--el-blend:multiply;--el-inv:0}
 }
 body.is-invert .boot{--el-inv:1}
 .boot.is-done{opacity:0;visibility:hidden}
-.boot__img{width:min(230px,44vw);image-rendering:pixelated}
+.boot__tag{font-family:var(--f-vcr);font-size:min(48px,9.2vw);line-height:1;transform:scaleY(2.4);margin-bottom:2.4rem}
 .boot__bar{width:min(230px,44vw);height:2px;background:currentColor;opacity:.18;position:relative;overflow:hidden}
 .boot__bar span{position:absolute;inset:0 100% 0 0;background:var(--on-light);transition:right .16s linear}
 .boot__pct{font-family:var(--f-vcr);font-size:.95rem;letter-spacing:.14em;color:var(--on-light);opacity:.55}
@@ -178,8 +178,10 @@ body.is-invert .boot{--el-inv:1}
 @keyframes spin-cw {to{--spin:360deg}}
 @keyframes spin-ccw{to{--spin:-360deg}}
 .el--dice  {left:32.45%;top:19.26%;width:35.10%}
-.lay--shutter{left:28.33%;top:43.0%;font-size:4cqw;font-style:italic}
-.lay--kif    {left:59.84%;top:43.0%;font-size:4cqw;font-style:italic}
+.lay--first{left:28.33%;top:43.0%;font-size:4cqw;font-style:italic}
+.lay--last    {left:59.84%;top:43.0%;font-size:4cqw;font-style:italic}
+
+.lay--role{left:0;width:100%;top:73%;text-align:center;font-family:var(--f-vcr);font-size:1.25cqw;letter-spacing:.06em}
 
 .cue{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);z-index:6;padding:.6rem}
 .cue i{display:block;width:1px;height:34px;background:currentColor;opacity:.3;position:relative;overflow:hidden}
@@ -227,15 +229,18 @@ body.is-invert .boot{--el-inv:1}
 .rail b{font-size:clamp(1.8rem,4vw,3rem);font-weight:400;line-height:1;font-variant-numeric:tabular-nums}
 .rail i{font-style:normal;font-size:.9rem;opacity:.45}
 .rail__open{
-  margin-left:.7rem;align-self:center;width:36px;height:36px;display:grid;place-items:center;
+  margin-left:.7rem;align-self:center;flex:none;width:36px;height:36px;display:grid;place-items:center;
   border:1px solid currentColor;font-size:1rem;line-height:1;
+  background:none;color:inherit;font-family:inherit;padding:0;cursor:pointer;
   transition:background .25s,color .25s,transform .4s var(--ease);
 }
 .rail__open:hover{background:var(--on-dark);color:var(--dark);transform:translate(2px,-2px)}
+.rail__cap{margin:0 0 0 .5rem;align-self:center;line-height:1.25;font-size:1rem}
+.rail__cap small{display:block;font-size:.95rem;opacity:.7}
 .rail.is-swap b{animation:flick .3s steps(2) both}
 @keyframes flick{0%{opacity:0}50%,100%{opacity:1}}
 
-.keys{position:absolute;right:var(--gutter);bottom:clamp(1.6rem,5vh,3.2rem);z-index:6;display:flex;gap:.3rem;color:var(--on-dark)}
+.keys{position:absolute;left:50%;transform:translateX(-50%);bottom:clamp(1.6rem,5vh,3.2rem);z-index:6;display:flex;gap:.3rem;color:var(--on-dark)}
 kbd{font-family:var(--f-vcr);font-size:.8rem;border:1px solid currentColor;opacity:.45;padding:.1rem .35rem;min-width:24px;text-align:center}
 
 /* ---- 03 about ---- */
@@ -251,7 +256,45 @@ kbd{font-family:var(--f-vcr);font-size:.8rem;border:1px solid currentColor;opaci
 .lay--bio p{margin:0}
 .lay--bio p+p{margin-top:.15em}
 
-/* ---- 04 contact ---- */
+/* ---- 04 experience ----
+   The one section in normal flow: it is a list to read, so it takes the height
+   it needs instead of being composed on a stage. */
+.log{padding:16svh var(--gutter) 14svh}
+.log>*{max-width:900px;margin-inline:auto}
+.log__h{font-family:var(--f-vcr);font-weight:400;font-size:clamp(1.6rem,3.3vw,3rem);letter-spacing:.06em;line-height:1;margin-block:0 2.2rem}
+.row+.log__h{margin-top:6rem}
+.row{display:grid;grid-template-columns:13rem 1fr;gap:.4rem 2rem;padding:1.6rem 0;border-top:1px solid;border-color:color-mix(in srgb,currentColor 28%,transparent);font-size:1.06rem;line-height:1.5}
+.row p{margin:0}
+.row h3{margin:0;font-size:1.35rem;font-weight:400;line-height:1.25}
+.row__when,.row dt{font-family:var(--f-vcr);font-size:1.05rem;line-height:1.5;opacity:.75}
+.row .row__where{opacity:.7;margin-bottom:.7rem}
+.row--dl{margin-block:0}
+.row dd{margin:0}
+.log__cv{margin-block:4rem 0}
+.log__cv a,.sheet__link{border-bottom:1px solid currentColor;padding-bottom:.15rem}
+
+/* ---- project sheet ---- */
+.sheet{
+  width:min(680px,calc(100vw - 2rem));max-height:86svh;overflow:auto;overscroll-behavior:contain;
+  background:var(--dark);color:var(--on-dark);border:1px solid currentColor;
+  padding:clamp(1.4rem,4vw,2.6rem);line-height:1.5;
+}
+.sheet::backdrop{background:rgba(0,0,0,.72)}
+body.is-invert .sheet::backdrop{background:rgba(255,255,255,.72)}
+.sheet h2{font-family:var(--f-vcr);font-weight:400;font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.15;margin:.3rem 2.5rem 1rem 0}
+.sheet p{margin:0}
+.sheet__img{width:100%;height:auto;margin-top:1.2rem;border:1px solid;border-color:color-mix(in srgb,currentColor 28%,transparent)}
+.sheet__img[hidden]{display:none}
+.sheet__sub{font-family:var(--f-vcr);font-size:.9rem;opacity:.7}
+.sheet ul{margin:1.2rem 0;padding-left:1.1rem;list-style:square}
+.sheet li+li{margin-top:.5rem}
+.sheet__stack{display:flex;flex-wrap:wrap;gap:.4rem;font-family:var(--f-vcr);font-size:.82rem}
+.sheet__stack span{border:1px solid;border-color:color-mix(in srgb,currentColor 45%,transparent);padding:.15rem .5rem}
+.sheet__link{display:inline-block;margin-top:1.5rem}
+.sheet__link[hidden]{display:none}
+.sheet__x{position:absolute;top:1rem;right:1rem;width:40px;height:40px;background:none;border:0;color:inherit;font:1.1rem var(--f-vcr);cursor:pointer}
+
+/* ---- 05 contact ---- */
 /* Bottom-aligned, not centred: the comp puts the mail and Instagram marks at
    89.7% of a 1080-tall canvas, so centring the cover crop ate them. Cropping
    off the top instead costs nothing — the cards already start above the frame. */
@@ -261,12 +304,12 @@ kbd{font-family:var(--f-vcr);font-size:.8rem;border:1px solid currentColor;opaci
   --vtop:calc(100% - 100svh);--vbot:100%;
 }
 .el--cards{left:26.67%;top:-3.52%;width:46.67%}
-.lay--contact{left:23.54%;top:40.0%;font-size:3.78cqw}
+.lay--contact{right:64.6%;top:40.0%;font-size:3.78cqw}
 .lay--me     {left:64.27%;top:40.0%;font-size:3.78cqw}
-.lay--icons{left:45.94%;top:89.7%;display:flex;align-items:center;gap:1.1%}
+.lay--icons{left:0;width:100%;justify-content:center;top:89.2%;display:flex;align-items:center;gap:1.5cqw}
 .lay--icons img{width:100%;transition:transform .4s var(--ease)}
+.lay--icons a{width:3.02cqw}
 .lay--icons a:first-child{width:3.70cqw}
-.lay--icons a:last-child{width:3.02cqw}
 .lay--icons a:hover img{transform:translateY(-4px)}
 .icons__ig,body.is-invert .icons__ig{filter:none}   /* the IG mark keeps its colour */
 
@@ -295,6 +338,8 @@ kbd{font-family:var(--f-vcr);font-size:.8rem;border:1px solid currentColor;opaci
    viewport-anchored mask no longer makes sense, so it comes off. */
 @media (max-width:820px){
   .keys{display:none}
+  /* clear of the fixed controls, on its own paper so the flower stays behind it */
+  .rail{bottom:5.6rem;right:var(--gutter);background:var(--dark);padding:.6rem .7rem}
 
   /* ---- ONE coordinate system, same as desktop, only the aspect changes ----
      The desktop composition is rigid because there is a stage of definite
@@ -333,10 +378,10 @@ kbd{font-family:var(--f-vcr);font-size:.8rem;border:1px solid currentColor;opaci
      `cqw` and not `vw`: if the stage ever stops being exactly the viewport,
      the type still scales with the composition instead of drifting out of it. */
 
-  /* 01 front — one word, "shutterkif.", sitting under the dice.
+  /* 01 front — one word, "randallalv.", sitting under the dice.
      The two halves are separate elements and always will be (the copy is
      frozen), so they are butted against the stage's centre line instead:
-     `shutter` ends exactly at 50%, `kif.` starts exactly at 50%. They meet
+     `randall` ends exactly at 50%, `alv.` starts exactly at 50%. They meet
      perfectly as one centred word without anything needing to know how wide
      the text renders — no font metrics, no magic numbers, no drift when the
      webfont swaps in. */
@@ -346,9 +391,10 @@ kbd{font-family:var(--f-vcr);font-size:.8rem;border:1px solid currentColor;opaci
      of the screen on every phone — width-sized art moves vertically as the
      aspect changes, which is what put the type on top of it */
   .el--dice{width:auto;height:32cqh;left:calc(50cqw - 16.24cqh);top:20cqh}
-  .lay--shutter,.lay--kif{top:57cqh;font-size:11cqw;white-space:nowrap}
-  .lay--shutter{left:auto;right:50%;text-align:right}
-  .lay--kif    {left:50%;right:auto;text-align:left}
+  .lay--first,.lay--last{top:57cqh;font-size:11cqw;white-space:nowrap}
+  .lay--role{top:66cqh;font-size:3.9cqw}
+  .lay--first{left:auto;right:50%;text-align:right}
+  .lay--last    {left:50%;right:auto;text-align:left}
 
   /* 03 about */
   .lay--abouth{left:50%;top:14%;transform:translate(-50%,var(--ty,0));font-size:7.5cqw}
@@ -356,7 +402,12 @@ kbd{font-family:var(--f-vcr);font-size:.8rem;border:1px solid currentColor;opaci
   .el--cd-a{left:-18%;top:-2%;width:62%;height:auto}
   .el--cd-b{left:58%;top:74%;width:54%;height:auto}
 
-  /* 04 contact — `contact` above the card, `me.` below it, both centred.
+  /* 04 experience */
+  .row{grid-template-columns:1fr}
+  .row--dl{gap:0}
+  .row dd+dt{margin-top:1rem}
+
+  /* 05 contact — `contact` above the card, `me.` below it, both centred.
      Card sized by HEIGHT for the same reason as the dice: it then occupies a
      fixed 26%–70% band whatever the phone's aspect, so the two words can sit
      just outside it without ever landing on top of it. Source is 896x1184, so
@@ -371,8 +422,8 @@ kbd{font-family:var(--f-vcr);font-size:.8rem;border:1px solid currentColor;opaci
   /* centred by the flex box itself, not by a left offset that only happens to
      look centred at one particular width */
   .lay--icons{left:0;width:100%;justify-content:center;top:82%;gap:5%}
+  .lay--icons a{width:9.8cqw}
   .lay--icons a:first-child{width:12cqw}
-  .lay--icons a:last-child {width:9.8cqw}
 
   /* 02 work — behind the machine, aspect preserved, centred in container units
      so it stays centred at any phone aspect. Source is 1248x1152, so
